@@ -1,12 +1,10 @@
-// src/types.ts
-
 // Tipo para as Dívidas
 export interface Debt {
     id: number;
     name: string;
     costs: number;
     description: string;
-    cratedAt: string; // (Atenção: "cratedAt" parece ser um erro de digitação, talvez seja "createdAt"?)
+    cratedAt: string;
     expire: string;
     isPaid: boolean;
     
@@ -29,8 +27,8 @@ export interface User {
     name: string;
     username: string;
     email: string;
-    password?: string; // Senha é opcional no frontend
+    password?: string;
     accountBalance: number;
     debts: Debt[];
-    goals: Record<string, Goal>; // Ou Goal[] se for uma lista
+    goals: Record<string, Goal>;
 }

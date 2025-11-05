@@ -1,15 +1,6 @@
 import Button from './button'
 import FormField from './sectionFields'
 
-// function SignUpForm(e) {
-//     e.preventDefault()
-//     const password = document.querySelector('.passwords')
-//     const passwordSecond = document.querySelector('.passwords')
-//     // if (password.value !== passwordSecond.value) {
-//     //     alert('As senhas devem ser iguais')
-//     // }
-// }
-
 export function SignForm() {
 
     return (

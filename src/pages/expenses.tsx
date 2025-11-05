@@ -133,7 +133,6 @@ export default function Expenses() {
         }
     };
 
-    // --- NOVA FUNÇÃO ---
     // Desmarcar a dívida (isPaid: false)
     const handleUnpay = async (debt: Debt) => {
         try {
@@ -148,7 +147,6 @@ export default function Expenses() {
             alert("Erro ao tentar desmarcar a dívida.");
         }
     };
-    // --- FIM DA NOVA FUNÇÃO ---
 
     // Excluir a dívida (sem alteração)
     const handleDelete = async (id: number) => {

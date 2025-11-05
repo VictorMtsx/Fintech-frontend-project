@@ -1,4 +1,3 @@
-// src/api/apiService.ts
 import { getNextId } from './mockDB';
 import type { Debt, Goal, User } from '../types/types';
 
@@ -41,8 +40,7 @@ class MockApiService<T extends { id: any }> implements IApiService<T> {
     });
   }
 
-  // --- Métodos CRUD atualizados ---
-
+  // --- Funções do Contrato ---
   async getAll(): Promise<T[]> {
     const data = this.readStorage();
     console.log(`[MOCK API] GET ALL (${this.storageKey}):`, data);
@@ -99,7 +97,6 @@ class MockApiService<T extends { id: any }> implements IApiService<T> {
 }
 
 // --- EXPORTAÇÕES ATUALIZADAS ---
-// Agora passamos a CHAVE do localStorage, e não o array da 'db'
 export const debtService = new MockApiService<Debt>('db_debts');
 export const goalService = new MockApiService<Goal>('db_goals');
 export const userService = new MockApiService<User>('db_users');

@@ -1,26 +1,22 @@
-// src/pages/LoginPage.tsx
 
 import React, { useState } from 'react';
 import { useFormData } from '../../functions/useFormData';
-import { userService } from '../../api/apiService'; // <-- 1. IMPORTAR O SERVIÇO
-import { useNavigate } from 'react-router-dom'; // Para redirecionar após o login
-import FormField from '../../components/form/sectionFields'; // (Seu componente)
-import Button from '../../components/form/button'; // (Seu componente)
+import { userService } from '../../api/apiService';
+import { useNavigate } from 'react-router-dom';
+import FormField from '../../components/form/sectionFields';
+import Button from '../../components/form/button';
 
 export default function LoginForm() {
 
-    // 1. Seu hook para os campos de login
     const { formData, handleChange } = useFormData({
         username: '',
         password: ''
     });
 
-    // 2. Estados de UI
-    const [loading, setLoading] = useState(false);
+=    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate(); // Hook para navegar entre páginas
 
-    // 3. O Submit Handler (agora é async)
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
         setLoading(true);
@@ -28,8 +24,6 @@ export default function LoginForm() {
 
         try {
             // 4. BUSCA os dados do "banco de dados" (localStorage)
-            // Em um app real, você faria uma chamada POST /api/login
-            // Mas no nosso mock, buscamos os usuários e filtramos
             const allUsers = await userService.getAll();
 
             // 5. PROCURA pelo usuário que bate com o username digitado
@@ -43,12 +37,9 @@ export default function LoginForm() {
                 // SUCESSO!
                 alert(`Login bem-sucedido, ${foundUser.name}!`);
 
-                // (Aqui você normalmente salvaria o 'foundUser' num Contexto de Autenticação)
-
                 // Redireciona para o dashboard
                 navigate('/dashboard');
             } else {
-                // FALHA!
                 setError('Usuário ou senha inválidos.');
             }
 
@@ -59,7 +50,6 @@ export default function LoginForm() {
         }
     };
 
-    // 7. O JSX
     return (
         <div className="w-full h-screen flex items-center justify-center">
             <form

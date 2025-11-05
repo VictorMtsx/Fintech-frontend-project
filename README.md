@@ -51,7 +51,7 @@ Siga estas instruções para rodar o projeto em sua máquina local.
 1.  Clone este repositório (ou baixe os arquivos):
 
     ```bash
-    git clone https://SEU_LINK_GIT_AQUI
+    git clone  https://github.com/VictorMtsx/Fintech-frontend-project.git
     ```
 
 2.  Navegue até o diretório do projeto:

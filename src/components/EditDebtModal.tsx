@@ -1,47 +1,39 @@
-// src/components/EditDebtModal.tsx
-
 import React, { useState } from 'react';
-import { useFormData } from '../functions/useFormData'; // Seu hook
+import { useFormData } from '../functions/useFormData'; 
 import { debtService } from '../api/apiService';
 import type { Debt } from '../types/types';
-import FormField from './form/sectionFields'; // Seu componente de formulário
+import FormField from './form/sectionFields';
 import Button from './form/button';
 
-// 1. Definir as Props que o modal vai receber
 interface EditDebtModalProps {
-    debt: Debt; // A dívida que será editada
-    onClose: () => void; // Função para fechar o modal
-    onSave: (updatedDebt: Debt) => void; // Função para avisar o pai que salvou
+    debt: Debt; 
+    onClose: () => void;
+    onSave: (updatedDebt: Debt) => void;
 }
 
 export const EditDebtModal: React.FC<EditDebtModalProps> = ({ debt, onClose, onSave }) => {
 
-    // 2. Usar seu hook para gerenciar o formulário
-    // O estado inicial é a própria dívida que recebemos!
     const { formData, handleChange } = useFormData(debt);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    // 3. Função de Submit (Salvar Edições)
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
         setLoading(true);
         setError(null);
 
         try {
-            // Prepara os dados. Garante que 'costs' seja um número.
             const dataToSave: Debt = {
                 ...formData,
                 costs: Number(formData.costs),
-                id: debt.id, // assuming `debt` has an `id` property
-                name: debt.name, // assuming `debt` has a `name` property
-                description: debt.description, // assuming `debt` has a `description` property
-                cratedAt: debt.cratedAt, // assuming `debt` has a `cratedAt` property
+                id: debt.id, 
+                name: debt.name,
+                description: debt.description, 
+                cratedAt: debt.cratedAt,
                 isPaid: debt.isPaid,
                 expire: debt.expire
             };
 
-            // Chama o serviço de API para ATUALIZAR
             const updatedDebt = await debtService.update(debt.id, dataToSave);
 
             // 4. Avisa o componente "Pai" (Expenses) sobre a mudança
@@ -54,18 +46,15 @@ export const EditDebtModal: React.FC<EditDebtModalProps> = ({ debt, onClose, onS
         }
     };
 
-    // 5. JSX do Modal (Um overlay e o formulário no centro)
     return (
-        // Overlay (fundo escuro)
         <div
             className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
             onClick={onClose} // Fecha ao clicar fora
         >
-            {/* Conteúdo do Modal */}
             <form
                 className="w-1/3 bg-zinc-200 p-8 rounded-2xl shadow-xl flex flex-col gap-6"
                 onSubmit={handleSubmit}
-                onClick={e => e.stopPropagation()} // Impede de fechar ao clicar *dentro*
+                onClick={e => e.stopPropagation()}
             >
                 <h2 className="text-2xl font-bold text-center">Editar Dívida</h2>
 

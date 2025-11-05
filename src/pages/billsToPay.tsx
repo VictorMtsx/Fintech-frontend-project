@@ -1,80 +1,66 @@
-
-
-import React, { useState } from 'react'; // <-- 1. Importar o useState
+import React, { useState } from 'react';
 import { NaviBar } from "../components/navibar";
 import Button from "../components/form/button";
 import FormField from "../components/form/sectionFields";
 import { useFormData } from "../functions/useFormData";
 
-// --- 3. IMPORTAR OS NOSSOS SERVIÇOS DE API ---
 import { debtService } from '../api/apiService';
 import { goalService } from '../api/apiService';
 
 export default function BillsToPay() {
 
-    // --- 4. ESTADO PARA O FORMULÁRIO DE DÍVIDAS ---
-    // Define o estado inicial para o formulário de dívidas
     const initialDebtState = {
         name: '',
-        cost: 0, // É melhor usar 0 para campos numéricos
+        cost: 0,
         description: '',
-        date: '' // Este será o 'expire'
+        date: ''
     };
 
-    // Chama o hook UMA VEZ para as dívidas
     const {
         formData: debtFormData,
         handleChange: handleDebtChange,
         setFormData: setDebtFormData
     } = useFormData(initialDebtState);
 
-    // Estados de UI (Loading/Error) para o formulário de DÍVIDAS
     const [debtLoading, setDebtLoading] = useState(false);
     const [debtError, setDebtError] = useState<string | null>(null);
 
 
-    // --- 5. ESTADO PARA O FORMULÁRIO DE METAS ---
-    // Define o estado inicial para o formulário de metas
     const initialGoalState = {
         name: '',
         cost: 0,
         description: '',
-        date: '' // Este será o 'goalDate'
+        date: ''
     };
 
-    // Chama o hook UMA SEGUNDA VEZ para as metas
     const {
         formData: goalFormData,
         handleChange: handleGoalChange,
         setFormData: setGoalFormData
     } = useFormData(initialGoalState);
 
-    // Estados de UI (Loading/Error) para o formulário de METAS
     const [goalLoading, setGoalLoading] = useState(false);
     const [goalError, setGoalError] = useState<string | null>(null);
 
 
-    // --- 6. FUNÇÃO DE SUBMIT PARA DÍVIDAS ---
     const handleDebtSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
         setDebtLoading(true);
         setDebtError(null);
 
         try {
-            // Prepara o objeto para a API, mapeando os nomes
             const newDebtData = {
                 name: debtFormData.name,
-                costs: Number(debtFormData.cost), // Converte para número
+                costs: Number(debtFormData.cost),
                 description: debtFormData.description,
-                expire: debtFormData.date, // Mapeia 'date' para 'expire'
-                isPaid: false, // Adiciona campos padrão
+                expire: debtFormData.date,
+                isPaid: false,
                 cratedAt: new Date().toISOString()
             };
 
-            // Chama o serviço de DÍVIDA
             const createdDebt = await debtService.create(newDebtData);
             alert(`Dívida "${createdDebt.name}" criada com sucesso!`);
-            setDebtFormData(initialDebtState); // Limpa o formulário
+            setDebtFormData(initialDebtState);
 
         } catch (err) {
             setDebtError((err as Error).message);
@@ -83,27 +69,24 @@ export default function BillsToPay() {
         }
     };
 
-    // --- 7. FUNÇÃO DE SUBMIT PARA METAS ---
     const handleGoalSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
         setGoalLoading(true);
         setGoalError(null);
 
         try {
-            // Prepara o objeto para a API, mapeando os nomes
             const newGoalData = {
                 name: goalFormData.name,
-                costs: Number(goalFormData.cost), // Converte para número
+                costs: Number(goalFormData.cost),
                 description: goalFormData.description,
-                goalDate: goalFormData.date, // Mapeia 'date' para 'goalDate'
-                currentValue: 0, // Adiciona campos padrão
+                goalDate: goalFormData.date,
+                currentValue: 0,
                 cratedAt: new Date().toISOString()
             };
 
-            // Chama o serviço de META
             const createdGoal = await goalService.create(newGoalData);
             alert(`Meta "${createdGoal.name}" criada com sucesso!`);
-            setGoalFormData(initialGoalState); // Limpa o formulário
+            setGoalFormData(initialGoalState);
 
         } catch (err) {
             setGoalError((err as Error).message);
@@ -113,33 +96,31 @@ export default function BillsToPay() {
     };
 
 
-    // --- 8. ATUALIZAR O JSX ---
     return (
         <div className="w-full h-full flex-col items-center justify-around pb-10">
             <main className="w-full h-[80dvh] mt-10 flex flex-row items-center justify-center gap-10">
 
-                {/* --- Formulário de Dívida --- */}
                 <form
                     className="w-1/3 h-auto flex flex-col items-center justify-center gap-10 p-10 bg-zinc-200 rounded-3xl shadow-xl border-2 border-zinc-300"
-                    onSubmit={handleDebtSubmit} // <-- Ligar submit
+                    onSubmit={handleDebtSubmit}
                 >
                     <h1 className="text-2xl font-bold">Adicione uma nova dívida</h1>
 
                     <FormField labelText="Nome" name="name" placeholder="Qual a dívida?"
-                        value={debtFormData.name} // <-- Usar estado de DÍVIDA
-                        onChange={handleDebtChange} // <-- Usar handler de DÍVIDA
+                        value={debtFormData.name}
+                        onChange={handleDebtChange}
                     />
                     <FormField labelText="Valor" name="cost" type="number" placeholder="Qual o valor?"
-                        value={debtFormData.cost} // <-- Usar estado de DÍVIDA
-                        onChange={handleDebtChange} // <-- Usar handler de DÍVIDA
+                        value={debtFormData.cost}
+                        onChange={handleDebtChange}
                     />
                     <FormField labelText="Descrição" name="description" placeholder="Adicione uma descricao!"
-                        value={debtFormData.description} // <-- Usar estado de DÍVIDA
-                        onChange={handleDebtChange} // <-- Usar handler de DÍVIDA
+                        value={debtFormData.description}
+                        onChange={handleDebtChange}
                     />
                     <FormField labelText="Data" name="date" type="date" placeholder="Qual a data de vencimento?"
-                        value={debtFormData.date} // <-- Usar estado de DÍVIDA
-                        onChange={handleDebtChange} // <-- Usar handler de DÍVIDA
+                        value={debtFormData.date}
+                        onChange={handleDebtChange}
                     />
 
                     <Button
@@ -151,25 +132,25 @@ export default function BillsToPay() {
 
                 <form
                     className="w-1/3 h-auto flex flex-col items-center justify-center gap-10 p-10 bg-zinc-200 rounded-3xl shadow-xl border-2 border-zinc-300"
-                    onSubmit={handleGoalSubmit} // <-- Ligar submit
+                    onSubmit={handleGoalSubmit}
                 >
                     <h1 className="text-2xl font-bold">Adicione uma nova meta!</h1>
 
                     <FormField labelText="Nome" name="name" placeholder="Qual a sua meta?"
-                        value={goalFormData.name} // <-- Usar estado de META
-                        onChange={handleGoalChange} // <-- Usar handler de META
+                        value={goalFormData.name}
+                        onChange={handleGoalChange}
                     />
                     <FormField labelText="Valor" name="cost" type="number" placeholder="Qual o valor?"
-                        value={goalFormData.cost} // <-- Usar estado de META
-                        onChange={handleGoalChange} // <-- Usar handler de META
+                        value={goalFormData.cost}
+                        onChange={handleGoalChange}
                     />
                     <FormField labelText="Descrição" name="description" placeholder="Adicione uma descricao!"
-                        value={goalFormData.description} // <-- Usar estado de META
-                        onChange={handleGoalChange} // <-- Usar handler de META
+                        value={goalFormData.description}
+                        onChange={handleGoalChange}
                     />
                     <FormField labelText="Data" name="date" type="date" placeholder="Até quando voce quer atingi-la?"
-                        value={goalFormData.date} // <-- Usar estado de META
-                        onChange={handleGoalChange} // <-- Usar handler de META
+                        value={goalFormData.date}
+                        onChange={handleGoalChange}
                     />
 
                     <Button
