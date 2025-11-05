@@ -1,6 +1,6 @@
 # FrontEnd Fintech Project
 
-Uma aplicação web para gerenciamento de finanças pessoais, permitindo ao usuário controlar dívidas, metas e perfil de usuário. Este projeto é focado 100% no frontend e simula um backend completo de forma persistente.
+Uma aplicação web para gerenciamento de finanças pessoais, permitindo ao usuário controlar dívidas, metas e perfil de usuário. Este projeto é focado 100% no frontend e simula um backend completo de forma persistente. Peço que leia o arquivo EXPLICACAO.txt presente no projeot por gentileza.
 
 -----
 
@@ -57,7 +57,7 @@ Siga estas instruções para rodar o projeto em sua máquina local.
 2.  Navegue até o diretório do projeto:
 
     ```bash
-    cd frontend-fintech-project
+    cd fintech-frontend
     ```
 
 3.  Instale todas as dependências do projeto:
